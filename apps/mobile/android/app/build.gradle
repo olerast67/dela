@@ -83,7 +83,7 @@ dependencies {
     implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
     implementation project(':capacitor-android')
     // Push без сервисов Google: распространитель UnifiedPush (ntfy и другие) доставляет Web Push сервера.
-    implementation 'org.unifiedpush.android:connector:3.3.5'
+    implementation 'org.unifiedpush.android:connector:3.3.6'
     // Распознавание текста на картинке и голосовых сообщений на устройстве; AAR скачивает fetchRecognitionLibs.
     implementation files('libs/tesseract4android-4.9.0.aar')
     implementation files('libs/sherpa-onnx-1.13.8.aar')
