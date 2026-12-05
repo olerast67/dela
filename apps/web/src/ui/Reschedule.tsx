@@ -27,7 +27,7 @@ export function RescheduleSheet({ task, onClose }: { task: TaskView; onClose: ()
   };
   return createPortal(
     <div className="sheet-scrim" onClick={onClose}>
-      <div className="sheet" role="dialog" aria-label={tr('Перенести задачу')} onClick={(e) => e.stopPropagation()}>
+      <div className="sheet" role="dialog" aria-modal="true" aria-label={tr('Перенести задачу')} onClick={(e) => e.stopPropagation()}>
         <div className="sheet-grip" aria-hidden="true" />
         <div className="sheet-title">{task.title}</div>
         {options.map(([label, date, hint]) => (

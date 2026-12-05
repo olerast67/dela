@@ -4,7 +4,7 @@ import { canOpenViewWindow, openExternal, openViewWindow, platform, prepareAlarm
 import { Comments } from './Comments.tsx';
 import { Markdown, toggleTask } from './Markdown.tsx';
 import { TZ, dateLabel, durationLabel, todayDate } from '../format.ts';
-import { useDoc } from '../hooks.ts';
+import { useDoc, useMedia } from '../hooks.ts';
 import { controller } from '../controller.ts';
 import { IconLink, IconPin, IconPopout, IconRepeat, IconTrash, IconX } from './icons.tsx';
 import { HabitField } from './Habit.tsx';
@@ -95,6 +95,17 @@ export function TaskPanel({
 
   // На телефоне карточка задачи открыта листом снизу: потянуть за полоску вниз, чтобы закрыть.
   const panelRef = useRef<HTMLElement>(null);
+  // Лист на телефоне закрывает список целиком: это диалог. Фокус уходит в него, а после закрытия
+  // возвращается туда, откуда лист открыли, иначе TalkBack продолжает читать список под листом.
+  const sheet = useMedia('(max-width: 760px)') && !inWindow;
+  useEffect(() => {
+    if (!sheet) return;
+    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    panelRef.current?.focus({ preventScroll: true });
+    return () => {
+      if (opener?.isConnected) opener.focus({ preventScroll: true });
+    };
+  }, [sheet]);
   const grip = {
     onPointerDown(e: React.PointerEvent) {
       const el = panelRef.current;
@@ -162,7 +173,14 @@ export function TaskPanel({
   }
 
   return (
-    <aside className={inWindow ? 'panel in-window' : 'panel'} aria-label={tr('Задача')} ref={panelRef}>
+    <aside
+      className={inWindow ? 'panel in-window' : 'panel'}
+      aria-label={tr('Задача')}
+      role={sheet ? 'dialog' : undefined}
+      aria-modal={sheet || undefined}
+      tabIndex={-1}
+      ref={panelRef}
+    >
       {!inWindow && <div className="panel-grip" {...grip} aria-hidden="true" />}
       <div className="panel-head">
         <select

@@ -6,6 +6,12 @@
       "runtimeExecutable": "node",
       "runtimeArgs": ["--disable-warning=ExperimentalWarning", "apps/server/src/main.ts"],
       "port": 8080
+    },
+    {
+      "name": "dela-demo",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": ["/c", "set VITE_DEMO=1&& npx vite --config apps/web/vite.config.ts --port 5180 --strictPort"],
+      "port": 5180
     }
   ]
 }

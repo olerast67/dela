@@ -39,7 +39,7 @@ function Bars({ bars, name }: { bars: Bar[]; name: string }) {
           <span key={b.key}>{b.label}</span>
         ))}
       </div>
-      <div className="stats-hint muted">{chosen ? chosen.hint : tr('Нажмите на столбик, чтобы увидеть число')}</div>
+      <div className="stats-hint muted">{chosen?.hint}</div>
     </div>
   );
 }

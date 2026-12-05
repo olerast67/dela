@@ -670,7 +670,7 @@ export async function onWidgetLaunch(fn: (e: WidgetLaunch) => void): Promise<() 
 export async function openViewWindow(hash: string, title: string): Promise<void> {
   if (platform() !== 'tauri') return;
   const { invoke } = await import('@tauri-apps/api/core');
-  await invoke('open_view_window', { label: viewWindowLabel(hash), url: viewWindowUrl(hash), title: `${title} · Dela` });
+  await invoke('open_view_window', { label: viewWindowLabel(hash), url: viewWindowUrl(hash), title: `${title} — Dela` });
 }
 
 /** Можно ли открыть отдельное окно: только в программе для Windows. */

@@ -188,6 +188,17 @@ button.icon.small {
   padding: 3px;
 }
 
+/* Значок 16 px, а попасть пальцем или мышью надо в 24 px и больше: зона нажатия шире самой кнопки. */
+button.icon.small {
+  position: relative;
+}
+
+button.icon.small::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+}
+
 button.active {
   border-color: var(--accent);
   color: var(--accent);
@@ -852,6 +863,12 @@ svg.c-gray, svg.c-red, svg.c-orange, svg.c-yellow, svg.c-green, svg.c-teal, svg.
   margin: 8px 0;
 }
 
+/* У поля поиска нет своей рамки фокуса: фокус показывает вся строка. */
+.search:has(input:focus-visible) {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
 .qa-field {
   position: relative;
 }
@@ -1104,6 +1121,11 @@ svg.c-gray, svg.c-red, svg.c-orange, svg.c-yellow, svg.c-green, svg.c-teal, svg.
   flex-direction: column;
   min-height: 0;
   height: 100%;
+}
+
+/* Фокус на самом листе нужен программе чтения с экрана, рамка вокруг всей панели не нужна. */
+.panel:focus {
+  outline: none;
 }
 
 .panel-head,
@@ -1491,6 +1513,8 @@ button.chip {
 
 /* ---------- перетаскивание ---------- */
 
+/* Задачу можно перетащить: курсор говорит это сам. */
+.cal-chip[draggable='true'],
 .task[draggable='true'] {
   cursor: grab;
 }
@@ -1757,6 +1781,9 @@ kbd {
   align-items: center;
   gap: 8px;
   margin-left: auto;
+  /* На узком телефоне кольцо и сад уходят на вторую строку, а не за край экрана. */
+  flex-wrap: wrap;
+  justify-content: flex-end;
 }
 
 .task-group h2 .muted {
@@ -2066,6 +2093,13 @@ kbd {
   border-radius: 50%;
   border: 1.5px solid var(--pc);
   background: transparent;
+  position: relative;
+}
+
+.cal-dot::after {
+  content: '';
+  position: absolute;
+  inset: -7px;
 }
 
 .cal-dot:hover:not(:disabled) {
@@ -2439,10 +2473,6 @@ kbd {
   color: var(--danger);
 }
 
-.cal-side-hint {
-  margin-top: 8px !important;
-}
-
 .cal-side-head {
   display: flex;
   align-items: center;
@@ -2639,6 +2669,12 @@ kbd {
     font-size: 16px;
   }
 
+  /* Меньше 16 px — и Safari на iPhone приближает страницу при выборе. */
+  select {
+    font-size: 16px;
+    min-height: 44px;
+  }
+
   .task {
     -webkit-user-select: none;
     user-select: none;
@@ -2684,8 +2720,14 @@ kbd {
     padding: 14px 4px 14px 36px;
   }
 
+  /* Пальцем нужна зона не меньше 44 px (Apple HIG, Material советует 48 dp). */
   button:not(.check, .twisty, .cal-dot, .tab, .link) {
-    min-height: 36px;
+    min-height: 44px;
+  }
+
+  button.icon:not(.small) {
+    min-width: 44px;
+    justify-content: center;
   }
 
   .toast {
@@ -3426,6 +3468,7 @@ body:has(.selection-bar) .content {
 .stats-hint {
   margin-top: 6px;
   font-size: 12px;
+  line-height: 16px;
   min-height: 16px;
 }
 
@@ -5700,5 +5743,37 @@ input.rb-date.on {
 
   .rb-progress {
     transition: none;
+  }
+}
+
+/* Зоны нажатия на телефоне не меньше 44 px. Блок в конце файла: базовые правила этих классов стоят ниже общего блока для телефона. */
+@media (max-width: 760px) {
+  .button-link {
+    padding: 11px 14px;
+  }
+
+  .garden-mini {
+    width: 44px;
+  }
+
+  a.link {
+    position: relative;
+  }
+
+  a.link::after {
+    content: '';
+    position: absolute;
+    inset: -11px 0;
+  }
+
+  /* Строка недели нажимается целиком, а не только по тексту ссылки. */
+  .review-weeks li {
+    padding: 0;
+    align-items: center;
+  }
+
+  .review-weeks a {
+    flex: 1;
+    padding: 11px 0;
   }
 }

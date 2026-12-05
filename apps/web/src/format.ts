@@ -38,13 +38,15 @@ export function dateLabel(date: string, today = todayDate()): string {
   return dayMonth(date);
 }
 
-/** Заголовок дня в «Предстоящих»: «Сегодня · 13 октября · Вторник». */
+/** Заголовок дня в «Предстоящих»: «Сегодня, 13 октября, вторник». */
 export function dayHeading(date: string, today = todayDate()): string {
-  const weekday = WEEKDAYS_LONG[isoWeekday(date) - 1]!;
-  const base = `${dayMonth(date, true)} · ${weekday}`;
+  const long = WEEKDAYS_LONG[isoWeekday(date) - 1]!;
+  // По-русски день недели после запятой пишется строчной, по-английски остаётся с заглавной.
+  const weekday = EN ? long : long.toLowerCase();
+  const base = `${dayMonth(date, true)}, ${weekday}`;
   const delta = daysBetween(today, date);
-  if (delta === 0) return `${tr('Сегодня')} · ${base}`;
-  if (delta === 1) return `${tr('Завтра')} · ${base}`;
+  if (delta === 0) return `${tr('Сегодня')}, ${base}`;
+  if (delta === 1) return `${tr('Завтра')}, ${base}`;
   return base;
 }
 

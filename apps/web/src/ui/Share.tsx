@@ -46,7 +46,7 @@ export function ShareDialog({ projectId, onClose }: { projectId: string; onClose
 
   return (
     <div className="modal-scrim" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div className="modal palette share" role="dialog" aria-label={tr('Общий доступ')}>
+      <div className="modal palette share" role="dialog" aria-modal="true" aria-label={tr('Общий доступ')}>
         <div className="share-head">
           <h2 className="palette-title">{tr('Общий доступ')}</h2>
           <button className="icon" onClick={onClose} aria-label={tr('Закрыть')}>
@@ -95,7 +95,7 @@ export function ShareDialog({ projectId, onClose }: { projectId: string; onClose
                 <p>{tr('Ключ проекта не сменён. Сверьте отпечатки ключей этих участников с ними по другому каналу:')}</p>
                 {unpinned.map((u) => (
                   <p key={u.userId}>
-                    {u.email} · <span className="mono">{fingerprint(fromB64(u.publicKey))}</span>
+                    {u.email}, <span className="mono">{fingerprint(fromB64(u.publicKey))}</span>
                     {u.changed ? tr(' (ключ изменился с момента приглашения)') : tr(' (приглашён на другом устройстве или в старой версии)')}
                   </p>
                 ))}
@@ -119,7 +119,8 @@ export function ShareDialog({ projectId, onClose }: { projectId: string; onClose
             {members?.map((m) => (
               <div key={m.userId} className="trash-row">
                 <span>
-                  {m.email} <span className="muted">· {ROLE[m.role]}</span>
+                  {m.email}
+                  <span className="muted">, {ROLE[m.role]}</span>
                   <br />
                   <span className="muted mono" title={tr('Отпечаток ключа: сверьте его с участником по другому каналу')}>
                     {fingerprint(fromB64(m.publicKey))}

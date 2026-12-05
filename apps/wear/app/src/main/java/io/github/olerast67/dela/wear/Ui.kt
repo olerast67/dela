@@ -16,6 +16,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
@@ -75,8 +77,9 @@ fun LoadingScreen() {
 
 @Composable
 private fun Field(value: String, onChange: (String) -> Unit, label: Int, type: KeyboardType, secret: Boolean = false) {
+    val name = stringResource(label)
     Column(Modifier.fillMaxWidth()) {
-        Text(stringResource(label), style = MaterialTheme.typography.caption2, modifier = Modifier.padding(start = 12.dp, bottom = 2.dp))
+        Text(name, style = MaterialTheme.typography.caption2, modifier = Modifier.padding(start = 12.dp, bottom = 2.dp))
         BasicTextField(
             value = value,
             onValueChange = onChange,
@@ -87,6 +90,8 @@ private fun Field(value: String, onChange: (String) -> Unit, label: Int, type: K
             keyboardOptions = KeyboardOptions(keyboardType = type, imeAction = ImeAction.Next, autoCorrectEnabled = false),
             modifier = Modifier
                 .fillMaxWidth()
+                // Подпись над полем видна глазами, а TalkBack без этого читает просто «поле ввода».
+                .semantics { contentDescription = name }
                 .background(Color(0xFF202124), RoundedCornerShape(18.dp))
                 .padding(horizontal = 14.dp, vertical = 10.dp),
         )
@@ -134,7 +139,7 @@ private fun subtitle(t: TaskItem): String? {
     t.time?.let { parts += it }
     t.project?.let { parts += it }
     if (t.recurring) parts += "↻"
-    return parts.takeIf { it.isNotEmpty() }?.joinToString(" · ")
+    return parts.takeIf { it.isNotEmpty() }?.joinToString(", ")
 }
 
 @Composable

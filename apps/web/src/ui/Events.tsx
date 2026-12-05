@@ -54,7 +54,7 @@ export function EventDetails({ event, onClose }: { event: CalEvent; onClose: () 
   const source = event.calendar.startsWith('device:') ? tr('Календарь телефона') : (doc.calendars().find((c) => c.id === event.calendar)?.name ?? '');
   return (
     <div className="modal-scrim" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div className="modal palette event-details" role="dialog" aria-label={tr('Событие календаря')} style={eventStyle(event)}>
+      <div className="modal palette event-details" role="dialog" aria-modal="true" aria-label={tr('Событие календаря')} style={eventStyle(event)}>
         <div className="share-head">
           <h2 className="palette-title">
             <span className="event-swatch" aria-hidden="true" />

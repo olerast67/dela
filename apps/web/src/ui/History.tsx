@@ -47,7 +47,7 @@ export function ActivityView({ onOpen }: { onOpen: (id: string) => void }) {
               <span className="activity-kind">{KIND[e.kind]}</span>
               <span className="activity-title">
                 {e.title || tr('Без названия')}
-                {e.kind === 'comment' && e.text ? <span className="muted"> · {e.text.slice(0, 80)}</span> : null}
+                {e.kind === 'comment' && e.text ? <span className="muted">: {e.text.slice(0, 80)}</span> : null}
               </span>
               {who && <span className="muted activity-who">{who}</span>}
             </div>
@@ -128,7 +128,7 @@ export function TemplatesView() {
           return (
             <div key={t.id} className="template-card">
               <b>{t.name}</b>
-              <span className="muted">{tpl ? tr('{length} разд. · {count} задач', { length: tpl.sections.length, count: count }) : tr('Шаблон повреждён')}</span>
+              <span className="muted">{tpl ? tr('{length} разд., {count} задач', { length: tpl.sections.length, count: count }) : tr('Шаблон повреждён')}</span>
               <div className="row">
                 {tpl && (
                   <button className="primary" onClick={() => create(tpl!)}>
