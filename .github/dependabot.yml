@@ -33,6 +33,8 @@ updates:
     schedule:
       interval: monthly
     ignore:
-      # Gradle 9.6+ не работает с Android Gradle Plugin 8, на котором собраны Capacitor 8 и его плагины.
+      # Gradle и AGP поднимаются вместе с Capacitor: его плагины собраны под конкретную пару (Capacitor 9: AGP 9.4, Gradle 9.8).
       - dependency-name: gradle-wrapper
+        update-types: ['version-update:semver-major']
+      - dependency-name: com.android.tools.build:gradle
         update-types: ['version-update:semver-major']

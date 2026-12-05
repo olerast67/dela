@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Android: Capacitor 9 (core, app, local notifications, haptics), Android Gradle Plugin 9.4.1, Gradle 9.8.2, target SDK 37. Replaces Dependabot #78 and #79.
+- Android 8 or newer is now required: Capacitor 9 raised the minimum from Android 7 (API 24) to Android 8 (API 26).
+- The app draws edge-to-edge under the system bars; the safe areas come from the WebView's own `env(safe-area-inset-*)`.
+
 ## 1.2.2
 
 - Windows: sherpa-onnx is back at 2.0.1. Dependabot had moved the crate to 2.0.3, but `build.rs` checks the DLLs of the 2.0.1 release by SHA-256, so the Windows build of 1.2.1 failed and 1.2.1 was never published. Dependabot no longer bumps sherpa-onnx; it moves by hand together with the hashes.
