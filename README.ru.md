@@ -115,7 +115,7 @@ Dela это открытый менеджер задач со сквозным �
 
 | Платформа | Файл | Примечания |
 |---|---|---|
-| Android 7 и новее | `Dela-<версия>-android.apk` | Обновления через [Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/olerast67/dela). В F-Droid и Google Play Dela пока нет |
+| Android 8 и новее | `Dela-<версия>-android.apk` | Обновления через [Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/olerast67/dela). В F-Droid и Google Play Dela пока нет |
 | Windows 10 и 11 | `Dela_<версия>_x64-setup.exe` | Ставится для текущего пользователя. Установщик пока не подписан сертификатом, поэтому SmartScreen просит подтверждение. Следующие версии программа ставит сама |
 | Wear OS 3 и новее | `Dela-<версия>-wear.apk` | Ставится через ADB по Wi-Fi из режима разработчика часов: `adb install Dela-<версия>-wear.apk`. На часах нужно войти с почтой и паролем |
 | Любой браузер | адрес вашего сервера | Ставится как PWA на компьютер и Android. На iPhone Safari добавляет его на экран «Домой», Web Push работает начиная с iOS 16.4 |

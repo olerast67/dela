@@ -115,7 +115,7 @@ All files are on the [releases page](https://github.com/olerast67/dela/releases/
 
 | Platform | File | Notes |
 |---|---|---|
-| Android 7 and newer | `Dela-<version>-android.apk` | Updates through [Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/olerast67/dela). Dela is not in F-Droid or Google Play yet |
+| Android 8 and newer | `Dela-<version>-android.apk` | Updates through [Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/olerast67/dela). Dela is not in F-Droid or Google Play yet |
 | Windows 10 and 11 | `Dela_<version>_x64-setup.exe` | Installs for the current user. The installer is not code-signed yet, so Windows SmartScreen asks for confirmation. Later versions install themselves from the app |
 | Wear OS 3 and newer | `Dela-<version>-wear.apk` | Install with ADB over Wi-Fi from the watch developer options: `adb install Dela-<version>-wear.apk`. Sign in on the watch with your email and password |
 | Any browser | your server address | Installs as a PWA on a computer and on Android. On an iPhone, Safari can add it to the home screen, and Web Push works from iOS 16.4 |

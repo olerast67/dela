@@ -1,6 +1,7 @@
 package io.github.olerast67.dela;
 
 import android.os.Bundle;
+import androidx.activity.EdgeToEdge;
 import com.getcapacitor.BridgeActivity;
 
 public class MainActivity extends BridgeActivity {
@@ -16,6 +17,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(RecognizePlugin.class);
         registerPlugin(UpdatePlugin.class);
         super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
         ShareIntentPlugin.store(this, getIntent());
         WidgetBridgePlugin.store(getIntent());
         // Отладочная сборка: страница https://localhost обращается к серверу разработчика http://localhost.
