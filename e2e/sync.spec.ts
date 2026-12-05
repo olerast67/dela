@@ -16,6 +16,8 @@ async function addTask(page: Page, text: string) {
 }
 
 test('два устройства сходятся после офлайн-правок', async ({ browser }) => {
+  // Задачи ищутся в списке, а не по всей странице: «Позвонить бабушке сегодня в 19» в 19:00 по Москве
+  // ещё и всплывает напоминанием «⏰ Позвонить бабушке», и getByText находит два элемента.
   const a = await browser.newContext();
   const b = await browser.newContext();
   const pa = await a.newPage();
@@ -35,7 +37,7 @@ test('два устройства сходятся после офлайн-пр�
   await expect(pa.getByRole('heading', { name: 'Сегодня' })).toBeVisible();
 
   await addTask(pa, 'Купить хлеб сегодня p1');
-  await expect(pa.getByText('Купить хлеб')).toBeVisible();
+  await expect(pa.locator('.task', { hasText: 'Купить хлеб' })).toBeVisible();
   await expect(pa.getByText('Всё сохранено')).toBeVisible({ timeout: 10_000 });
 
   // Устройство B: вход, задача приезжает с сервера и расшифровывается.
@@ -43,33 +45,33 @@ test('два устройства сходятся после офлайн-пр�
   await pb.getByLabel('Электронная почта').fill(EMAIL);
   await pb.getByLabel('Пароль', { exact: true }).fill(PASSWORD);
   await pb.getByRole('button', { name: 'Войти', exact: true }).click();
-  await expect(pb.getByText('Купить хлеб')).toBeVisible({ timeout: 20_000 });
+  await expect(pb.locator('.task', { hasText: 'Купить хлеб' })).toBeVisible({ timeout: 20_000 });
 
   // Онлайн: правка на A появляется на B без перезагрузки (сигнал по WebSocket).
   await addTask(pa, 'Позвонить бабушке сегодня в 19');
-  await expect(pb.getByText('Позвонить бабушке')).toBeVisible({ timeout: 10_000 });
+  await expect(pb.locator('.task', { hasText: 'Позвонить бабушке' })).toBeVisible({ timeout: 10_000 });
 
   // Офлайн на B: правки сохраняются локально и уходят после восстановления сети.
   await b.setOffline(true);
   await addTask(pb, 'Офлайн задача сегодня');
-  await expect(pb.getByText('Офлайн задача')).toBeVisible();
+  await expect(pb.locator('.task', { hasText: 'Офлайн задача' })).toBeVisible();
   await addTask(pa, 'Онлайн задача сегодня');
-  await expect(pa.getByText('Онлайн задача')).toBeVisible();
+  await expect(pa.locator('.task', { hasText: 'Онлайн задача' })).toBeVisible();
   await pb.reload().catch(() => undefined);
   // Перезагрузка без сети: приложение открывается из кэша, данные из IndexedDB.
-  await expect(pb.getByText('Офлайн задача')).toBeVisible({ timeout: 15_000 });
+  await expect(pb.locator('.task', { hasText: 'Офлайн задача' })).toBeVisible({ timeout: 15_000 });
 
   await b.setOffline(false);
   await pb.evaluate(() => window.dispatchEvent(new Event('online')));
   for (const page of [pa, pb]) {
     for (const title of ['Купить хлеб', 'Позвонить бабушке', 'Офлайн задача', 'Онлайн задача']) {
-      await expect(page.getByText(title)).toBeVisible({ timeout: 20_000 });
+      await expect(page.locator('.task', { hasText: title })).toBeVisible({ timeout: 20_000 });
     }
   }
 
   // Выполнение на B исчезает на A.
   await pb.locator('.task', { hasText: 'Купить хлеб' }).getByRole('button', { name: 'Выполнить' }).click();
-  await expect(pa.getByText('Купить хлеб')).toBeHidden({ timeout: 10_000 });
+  await expect(pa.locator('.task', { hasText: 'Купить хлеб' })).toBeHidden({ timeout: 10_000 });
 
   await a.close();
   await b.close();
