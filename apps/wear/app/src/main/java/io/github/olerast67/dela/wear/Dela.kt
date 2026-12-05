@@ -45,7 +45,7 @@ object Dela {
     }
 
     /** Так часы видны в списке устройств Dela на телефоне и компьютере; оттуда их можно отозвать. */
-    fun deviceName(): String = "Dela · Wear OS · ${Build.MODEL}".take(60)
+    fun deviceName(): String = "Dela, Wear OS, ${Build.MODEL}".take(60)
 
     suspend fun call(context: Context, name: String, args: JSONObject = JSONObject()): JSONObject {
         val ctx = context.applicationContext

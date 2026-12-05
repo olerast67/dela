@@ -461,7 +461,7 @@ function Shell() {
             setQuickOverride(null);
           }}
         >
-          <div className="modal">
+          <div className="modal" role="dialog" aria-modal="true" aria-label={tr('Новая задача')}>
             <QuickAdd
               key={sharedSeq}
               defaults={quickDefaults}

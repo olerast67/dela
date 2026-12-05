@@ -188,6 +188,17 @@ button.icon.small {
   padding: 3px;
 }
 
+/* Значок 16 px, а попасть пальцем или мышью надо в 24 px и больше: зона нажатия шире самой кнопки. */
+button.icon.small {
+  position: relative;
+}
+
+button.icon.small::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+}
+
 button.active {
   border-color: var(--accent);
   color: var(--accent);
@@ -852,6 +863,12 @@ svg.c-gray, svg.c-red, svg.c-orange, svg.c-yellow, svg.c-green, svg.c-teal, svg.
   margin: 8px 0;
 }
 
+/* У поля поиска нет своей рамки фокуса: фокус показывает вся строка. */
+.search:has(input:focus-visible) {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
 .qa-field {
   position: relative;
 }
@@ -1104,6 +1121,11 @@ svg.c-gray, svg.c-red, svg.c-orange, svg.c-yellow, svg.c-green, svg.c-teal, svg.
   flex-direction: column;
   min-height: 0;
   height: 100%;
+}
+
+/* Фокус на самом листе нужен программе чтения с экрана, рамка вокруг всей панели не нужна. */
+.panel:focus {
+  outline: none;
 }
 
 .panel-head,
@@ -1491,6 +1513,8 @@ button.chip {
 
 /* ---------- перетаскивание ---------- */
 
+/* Задачу можно перетащить: курсор говорит это сам. */
+.cal-chip[draggable='true'],
 .task[draggable='true'] {
   cursor: grab;
 }
@@ -2066,6 +2090,13 @@ kbd {
   border-radius: 50%;
   border: 1.5px solid var(--pc);
   background: transparent;
+  position: relative;
+}
+
+.cal-dot::after {
+  content: '';
+  position: absolute;
+  inset: -7px;
 }
 
 .cal-dot:hover:not(:disabled) {
@@ -2439,10 +2470,6 @@ kbd {
   color: var(--danger);
 }
 
-.cal-side-hint {
-  margin-top: 8px !important;
-}
-
 .cal-side-head {
   display: flex;
   align-items: center;
@@ -2636,6 +2663,11 @@ kbd {
 
 @media (max-width: 760px) {
   body {
+    font-size: 16px;
+  }
+
+  /* Меньше 16 px — и Safari на iPhone приближает страницу при выборе. */
+  select {
     font-size: 16px;
   }
 
@@ -3426,6 +3458,7 @@ body:has(.selection-bar) .content {
 .stats-hint {
   margin-top: 6px;
   font-size: 12px;
+  line-height: 16px;
   min-height: 16px;
 }
 

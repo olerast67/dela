@@ -984,7 +984,8 @@ export function SettingsView() {
         {devices?.map((d) => (
           <div key={d.id} className="trash-row">
             <span>
-              {d.name} {d.current && <span className="muted">{tr('· это устройство')}</span>}
+              {d.name}
+              {d.current && <span className="muted">{tr(', это устройство')}</span>}
               <br />
               <span className="muted">{tr('Активность:')} {new Date(d.lastSeenAt).toLocaleString(LOCALE)}</span>
             </span>

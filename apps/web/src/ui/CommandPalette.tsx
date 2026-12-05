@@ -117,7 +117,7 @@ export function CommandPalette({
   let lastGroup = '';
   return (
     <div className="modal-scrim" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div className="modal palette" role="dialog" aria-label={tr('Команды')}>
+      <div className="modal palette" role="dialog" aria-modal="true" aria-label={tr('Команды')}>
         <input
           autoFocus
           className="palette-input"
@@ -185,7 +185,7 @@ const SHORTCUTS: Array<[string, string]> = [
 export function ShortcutsHelp({ onClose }: { onClose: () => void }) {
   return (
     <div className="modal-scrim" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div className="modal palette" role="dialog" aria-label={tr('Горячие клавиши')}>
+      <div className="modal palette" role="dialog" aria-modal="true" aria-label={tr('Горячие клавиши')}>
         <h2 className="palette-title">{tr('Горячие клавиши')}</h2>
         <p className="muted palette-note">{tr('Работают в любой раскладке.')}</p>
         <dl className="shortcuts">

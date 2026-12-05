@@ -470,9 +470,6 @@ function SidePanel(props: {
       {undated.map((t) => (
         <Chip key={t.id} task={t} onOpen={onOpen} selected={t.id === selectedId} showTime={false} />
       ))}
-      <p className="muted cal-side-hint">
-        {coarse ? tr('Удерживайте задачу и перетащите её на день или на час в сетке, чтобы назначить срок.') : tr('Перетащите задачу на день или на час в сетке, чтобы назначить срок.')}
-      </p>
     </aside>
   );
 }

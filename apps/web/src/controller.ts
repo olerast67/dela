@@ -170,9 +170,9 @@ function deviceName(): string {
             ? 'Linux'
             : tr('устройство');
   // В приложениях для телефона и Windows движок браузера пользователю ничего не говорит.
-  if (platform() !== 'web') return tr('Приложение Dela · {os}', { os: os });
+  if (platform() !== 'web') return tr('Приложение Dela, {os}', { os: os });
   const browser = /Firefox\//.test(ua) ? 'Firefox' : /Edg\//.test(ua) ? 'Edge' : /Chrome\//.test(ua) ? 'Chrome' : /Safari\//.test(ua) ? 'Safari' : tr('Браузер');
-  return `${browser} · ${os}`;
+  return `${browser}, ${os}`;
 }
 
 export class Controller {

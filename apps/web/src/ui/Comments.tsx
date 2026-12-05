@@ -80,7 +80,8 @@ function FileView({ spaceId, file }: { spaceId: string; file: Attachment }) {
     <div className="comment-file">
       {image && url && <img src={url} alt={file.name} onClick={() => void download()} />}
       <button className="file-chip" onClick={() => void download()} title={tr('Скачать')}>
-        {file.name} <span className="muted">· {sizeLabel(file.size)}</span>
+        {file.name}
+        <span className="muted">, {sizeLabel(file.size)}</span>
       </button>
       {progress !== null && <FileProgress share={progress} label={tr('Скачивание файла')} onCancel={() => abort.current?.abort()} />}
       {error && <span className="error">{tr('Не удалось открыть файл')}</span>}
@@ -201,7 +202,9 @@ export function Comments({ taskId }: { taskId: string }) {
 
   return (
     <section className="comments">
-      <h3>{tr('Комментарии')}{list.length ? ` · ${list.length}` : ''}</h3>
+      <h3>
+        {tr('Комментарии')} <span className="muted">{list.length || ''}</span>
+      </h3>
       {list.map((c) => (
         <CommentItem key={c.id} c={c} spaceId={spaceId} />
       ))}
@@ -233,7 +236,7 @@ export function Comments({ taskId }: { taskId: string }) {
         <div className="row">
           <input ref={picker} type="file" hidden onChange={(e) => setFile(e.target.files?.[0] ?? null)} aria-label={tr('Файл')} />
           <button type="button" disabled={busy} onClick={() => picker.current?.click()}>
-            {file ? `${file.name} · ${sizeLabel(file.size)}` : tr('Прикрепить файл или снимок')}
+            {file ? `${file.name}, ${sizeLabel(file.size)}` : tr('Прикрепить файл или снимок')}
           </button>
           <button type="button" className="primary" disabled={busy || (!text.trim() && !file)} onClick={() => void submit()}>
             {busy ? tr('Отправка...') : tr('Отправить')}
