@@ -5,6 +5,7 @@
 - Android: Capacitor 9 (core, app, local notifications, haptics), Android Gradle Plugin 9.4.1, Gradle 9.8.2, target SDK 37. Replaces Dependabot #78 and #79.
 - Android 8 or newer is now required: Capacitor 9 raised the minimum from Android 7 (API 24) to Android 8 (API 26).
 - The app draws edge-to-edge under the system bars; the safe areas come from the WebView's own `env(safe-area-inset-*)`.
+- Dependencies: Tauri 2.13 (npm and the Rust crates together), vite 8.4.1, marked 18.4.0, Playwright 1.65.2. `@vitejs/plugin-react` stays at 6.3.0: 6.3.1 has a peer conflict with Babel 8.
 
 ## 1.2.2
 
