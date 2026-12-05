@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.2
+
+- Windows: sherpa-onnx is back at 2.0.1. Dependabot had moved the crate to 2.0.3, but `build.rs` checks the DLLs of the 2.0.1 release by SHA-256, so the Windows build of 1.2.1 failed and 1.2.1 was never published. Dependabot no longer bumps sherpa-onnx; it moves by hand together with the hashes.
+- Everything from 1.2.1 below.
+
 ## 1.2.1
 
 - Accessibility and touch, after a pass with the ui-ux-pro-max checklist on every screen in both themes at 1280 and 375 px:
@@ -10,7 +15,7 @@
   - The Today header wraps the progress ring and the garden thumbnail to a second line on narrow phones instead of cutting them off.
   - Wear OS: sign-in fields tell TalkBack their label.
 - Text: day headings read "Today, December 5, Saturday" (commas instead of middle dots), the same in comments, history, sharing, devices and the watch. Instruction hints are gone from stats and the calendar; calendar tasks show a grab cursor.
-- Dependencies: tauri 2.12.7, tauri-build 2.7.6, sherpa-onnx 2.0.3, cookie 0.18.3, gradle 8.14.8, unifiedpush connector 3.3.6 and the npm groups. Build tools: tar 8.1.3 for the Capacitor CLI (Dependabot #16–#25), body-parser, cross-spawn, minimatch and terser from npm audit. None of these reached the apps or the server.
+- Dependencies: tauri 2.12.7, tauri-build 2.7.6, cookie 0.18.3, gradle 8.14.8, unifiedpush connector 3.3.6 and the npm groups. Build tools: tar 8.1.3 for the Capacitor CLI (Dependabot #16–#25), body-parser, cross-spawn, minimatch and terser from npm audit. None of these reached the apps or the server.
 
 ## 1.2.0
 

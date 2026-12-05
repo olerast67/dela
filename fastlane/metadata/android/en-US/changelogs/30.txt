@@ -1,0 +1,1 @@
+Easier to use by touch and with TalkBack: 44 px buttons on phones, the task card opens as a dialog and gives focus back, a focus ring in search, day headings like "Today, December 5, Saturday". Updated dependencies.

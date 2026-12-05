@@ -25,6 +25,9 @@ updates:
     directory: /apps/desktop/src-tauri
     schedule:
       interval: weekly
+    ignore:
+      # build.rs сверяет DLL sherpa-onnx по SHA-256 конкретного выпуска: новую версию поднимать вручную вместе с хешами.
+      - dependency-name: sherpa-onnx
   - package-ecosystem: gradle
     directory: /apps/mobile/android
     schedule:
