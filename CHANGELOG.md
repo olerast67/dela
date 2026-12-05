@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.2.1
+
+- Accessibility and touch, after a pass with the ui-ux-pro-max checklist on every screen in both themes at 1280 and 375 px:
+  - On a phone the task card is a modal dialog: focus moves into it and back to the task on close, so TalkBack no longer reads the list underneath. Other dialogs are marked modal too.
+  - Phone touch targets are at least 44 px: buttons, selects, link buttons, the garden thumbnail and weekly review rows. The small "+" buttons and the calendar done dot get a wider invisible hit area without changing their look.
+  - Selects are 16 px on phones, so Safari on iPhone no longer zooms in on tap.
+  - The search field shows a focus ring.
+  - The Today header wraps the progress ring and the garden thumbnail to a second line on narrow phones instead of cutting them off.
+  - Wear OS: sign-in fields tell TalkBack their label.
+- Text: day headings read "Today, December 5, Saturday" (commas instead of middle dots), the same in comments, history, sharing, devices and the watch. Instruction hints are gone from stats and the calendar; calendar tasks show a grab cursor.
+- Dependencies: tauri 2.12.7, tauri-build 2.7.6, sherpa-onnx 2.0.3, cookie 0.18.3, gradle 8.14.8, unifiedpush connector 3.3.6 and the npm groups. Build tools: tar 8.1.3 for the Capacitor CLI (Dependabot #16–#25), body-parser, cross-spawn, minimatch and terser from npm audit. None of these reached the apps or the server.
+
 ## 1.2.0
 
 - Day plan. A task with a time and a duration is a block of the day; the plan fills itself back to back, so only the first item needs a time.
