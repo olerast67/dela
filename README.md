@@ -223,7 +223,7 @@ Known limitations, the threat model and the protocol are in [docs/architecture.m
 
 ## Build from source
 
-Node.js 22.18 or newer is required.
+Node.js 24 or newer is required.
 
 ```bash
 npm install

@@ -8,7 +8,7 @@ Open an issue using the **Bug report** form. Say on which platform it happened (
 
 ## Building
 
-You need Node.js 22.18 or newer.
+You need Node.js 24 or newer.
 
 ```bash
 npm install
@@ -18,7 +18,7 @@ npm run dev:web      # web client with hot reload
 npm run server       # server on http://localhost:8080
 ```
 
-The Windows app needs Rust and the Tauri prerequisites (`npm run desktop:build`). The Android app needs JDK 21 and the Android SDK (platform 36): build the web client, run `npx cap sync android` in `apps/mobile`, then `gradlew assembleRelease` in `apps/mobile/android`.
+The Windows app needs Rust and the Tauri prerequisites (`npm run desktop:build`). The Android app needs JDK 21 and the Android SDK (platform 37): build the web client, run `npx cap sync android` in `apps/mobile`, then `gradlew assembleRelease` in `apps/mobile/android`.
 
 ## Code
 
