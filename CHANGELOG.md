@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Quick add no longer loses typed text: tapping outside the window, Back, Esc or Cancel with text in the field asks whether to discard it. The Windows quick-add bar hides on focus loss as before, but restores the unsent text the next time it opens.
 - Android: Capacitor 9 (core, app, local notifications, haptics), Android Gradle Plugin 9.4.1, Gradle 9.8.2, target SDK 37. Replaces Dependabot #78 and #79.
 - Android 8 or newer is now required: Capacitor 9 raised the minimum from Android 7 (API 24) to Android 8 (API 26).
 - The app draws edge-to-edge under the system bars; the safe areas come from the WebView's own `env(safe-area-inset-*)`.

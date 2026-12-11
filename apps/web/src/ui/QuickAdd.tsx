@@ -4,7 +4,7 @@ import { sizeMb, speechToQuickAdd } from '../recognize.ts';
 import { isQuickWindow } from '../viewWindow.ts';
 import { openModelSettings } from './Recognition.tsx';
 import { IconMic } from './icons.tsx';
-import { useEffect, useMemo, useRef, useState, type ClipboardEvent, type KeyboardEvent } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ClipboardEvent, type KeyboardEvent } from 'react';
 import { busyIntervals, parsePlan, timeToMinute, parseTask, planTaskList, splitTaskList, type DateSpec, type Interval, type PlanParseOptions, type ListLine, type ParseContext, type ParsedTask, type Priority, type Token, type Workspace } from '#core';
 import { controller } from '../controller.ts';
 import { useDoc } from '../hooks.ts';
@@ -123,6 +123,8 @@ export function QuickAdd({
   initialText = '',
   initialEdit = false,
   autoVoice = false,
+  closeRef,
+  onTextChange,
 }: {
   defaults?: QuickAddDefaults;
   onClose?: () => void;
@@ -135,6 +137,10 @@ export function QuickAdd({
   initialEdit?: boolean;
   /** Сразу открыть голосовой ввод (кнопка микрофона на виджете). */
   autoVoice?: boolean;
+  /** Сюда кладётся закрытие с вопросом: им пользуются тап мимо окна, «Назад» и Esc снаружи. */
+  closeRef?: { current: (() => void) | null };
+  /** Набранный текст: всплывающая строка Windows прячется без вопроса и возвращает его при следующем показе. */
+  onTextChange?: (text: string) => void;
 }) {
   const doc = useDoc();
   // Вставленный или присланный через «Поделиться» список: по задаче на строку.
@@ -145,6 +151,29 @@ export function QuickAdd({
   const [ignored, setIgnored] = useState<Ignored[]>([]);
   const input = useRef<HTMLInputElement>(null);
   const mirror = useRef<HTMLDivElement>(null);
+
+  // Набранное не пропадает от промаха мимо «Добавить»: закрытие с текстом сначала спрашивает.
+  const [confirmDrop, setConfirmDrop] = useState(false);
+  const dirty = text.trim() !== '' || batch !== null || !!draft?.trim();
+  function requestClose() {
+    if (!onClose) return;
+    if (confirmDrop) {
+      setConfirmDrop(false);
+      input.current?.focus();
+    } else if (dirty) setConfirmDrop(true);
+    else onClose();
+  }
+  useLayoutEffect(() => {
+    if (!closeRef) return;
+    closeRef.current = requestClose;
+    return () => {
+      closeRef.current = null;
+    };
+  });
+  useEffect(() => {
+    onTextChange?.(text);
+    if (!dirty) setConfirmDrop(false);
+  }, [text, dirty]);
 
   // Фокус в поле при открытии и после правки текста целиком.
   useEffect(() => {
@@ -325,7 +354,7 @@ export function QuickAdd({
       submit();
     } else if (e.key === 'Escape') {
       e.preventDefault();
-      onClose?.();
+      requestClose();
     }
   }
 
@@ -369,6 +398,20 @@ export function QuickAdd({
     setDraft(null);
   }
 
+  const dropBar = (
+    <div className="qa-bar qa-confirm" role="alertdialog" aria-label={tr('Задача не добавлена')}>
+      <span>{tr('Задача не добавлена. Удалить текст?')}</span>
+      <div className="qa-actions">
+        <button type="button" className="danger" onClick={onClose}>
+          {tr('Удалить')}
+        </button>
+        <button type="button" className="primary" onClick={requestClose}>
+          {tr('Вернуться')}
+        </button>
+      </div>
+    </div>
+  );
+
   if (draft !== null) {
     return (
       <div className={compact ? 'quick-add compact' : 'quick-add'}>
@@ -386,24 +429,24 @@ export function QuickAdd({
               applyDraft(draft);
             } else if (e.key === 'Escape') {
               e.preventDefault();
-              if (onClose) onClose();
+              if (onClose) requestClose();
               else setDraft(null);
             }
           }}
           autoFocus
           spellCheck
         />
-        <div className="qa-bar">
+        {confirmDrop ? dropBar : <div className="qa-bar">
           <span />
           <div className="qa-actions">
-            <button type="button" onClick={() => (onClose ? onClose() : setDraft(null))}>
+            <button type="button" onClick={() => (onClose ? requestClose() : setDraft(null))}>
               {tr('Отмена')}
             </button>
             <button type="button" className="primary" disabled={!draft.trim()} onClick={() => applyDraft(draft)}>
               {tr('Готово')}
             </button>
           </div>
-        </div>
+        </div>}
       </div>
     );
   }
@@ -423,7 +466,7 @@ export function QuickAdd({
             );
           })}
         </ul>
-        <div className="qa-bar">
+        {confirmDrop ? dropBar : <div className="qa-bar">
           <span />
           <div className="qa-actions">
             <button type="button" onClick={() => setDraft(batch.map((l) => (l.depth ? '  ' : '') + l.text).join('\n'))}>
@@ -439,14 +482,14 @@ export function QuickAdd({
             >
               {tr('Одной задачей')}
             </button>
-            <button type="button" onClick={() => (onClose ? onClose() : setBatch(null))}>
+            <button type="button" onClick={() => (onClose ? requestClose() : setBatch(null))}>
               {tr('Отмена')}
             </button>
             <button type="button" className="primary" onClick={() => addBatch(batch)}>
               {tr('Добавить все')}
             </button>
           </div>
-        </div>
+        </div>}
       </div>
     );
   }
@@ -528,7 +571,7 @@ export function QuickAdd({
           ))}
         </ol>
       )}
-      {(chips.length > 0 || !compact || chain) && (
+      {confirmDrop ? dropBar : (chips.length > 0 || !compact || chain) && (
         <div className="qa-bar">
           <div className="chips">
             {!chain && chips.map((c) => (
@@ -556,7 +599,7 @@ export function QuickAdd({
               </button>
             )}
             {onClose && (
-              <button type="button" onClick={onClose}>
+              <button type="button" onClick={requestClose}>
                 {tr('Отмена')}
               </button>
             )}
