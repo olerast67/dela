@@ -12,8 +12,10 @@ import { tr } from '../i18n.ts';
 
 export function QuickWindow() {
   const { phase, locked } = useAppState();
-  // Каждый показ — чистое поле: QuickAdd собирается заново.
+  // Каждый показ собирает QuickAdd заново. Окно прячется и при потере фокуса, без вопроса,
+  // поэтому недобавленный текст возвращается в поле; «Удалить», Enter и «Добавить» его стирают.
   const [seq, setSeq] = useState(0);
+  const unsent = useRef('');
   const box = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -33,7 +35,7 @@ export function QuickWindow() {
     });
     // Esc закрывает строку и на экране блокировки.
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') void hideQuickWindow();
+      if (e.key === 'Escape' && !e.defaultPrevented) void hideQuickWindow();
     };
     window.addEventListener('keydown', onKey);
     return () => {
@@ -65,6 +67,10 @@ export function QuickWindow() {
   }, []);
 
   const hide = () => void hideQuickWindow();
+  const done = () => {
+    unsent.current = '';
+    hide();
+  };
   const openMain = () => void showMainWindow();
 
   let body: React.ReactNode = null;
@@ -74,7 +80,7 @@ export function QuickWindow() {
     // Строка не открывается PIN-кодом и не показывает ни проектов, ни меток: только главное окно.
     body = <QuickNote text={tr('Dela заблокирована PIN-кодом. Откройте главное окно и введите PIN.')} onCancel={hide} onOpen={openMain} />;
   } else if (phase === 'ready' && controller.doc) {
-    body = <QuickAdd key={seq} onClose={hide} onAdded={hide} compact={false} />;
+    body = <QuickAdd key={seq} initialText={unsent.current} onTextChange={(t) => (unsent.current = t)} onClose={done} onAdded={done} compact={false} />;
   }
 
   return (

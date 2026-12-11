@@ -149,3 +149,27 @@ test('«Предстоящие»: перетаскивание внутри дн
   await page.locator('section.day').nth(0).locator('.task', { hasText: 'Дельта' }).dragTo(alpha, { targetPosition: { x: 40, y: box.height - 3 } });
   await expect.poll(() => order(tomorrow, names)).toEqual(['Гамма', 'Альфа', 'Дельта', 'Бета']);
 });
+
+test('быстрое добавление не теряет набранный текст при промахе мимо кнопки', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await startLocal(page);
+  await page.getByRole('button', { name: 'Добавить задачу (Q)' }).click();
+  const field = page.locator('.modal').getByLabel('Новая задача');
+  await field.fill('Купить хлеб');
+
+  // Тап по затемнению мимо окна: окно остаётся и спрашивает.
+  await page.locator('.modal-scrim').click({ position: { x: 10, y: 800 } });
+  await expect(page.getByRole('alertdialog', { name: 'Задача не добавлена' })).toBeVisible();
+  await page.getByRole('button', { name: 'Вернуться' }).click();
+  await expect(field).toHaveValue('Купить хлеб');
+
+  // «Отмена» тоже спрашивает, «Удалить» закрывает окно.
+  await page.locator('.modal').getByRole('button', { name: 'Отмена' }).click();
+  await page.getByRole('button', { name: 'Удалить', exact: true }).click();
+  await expect(page.locator('.modal')).toHaveCount(0);
+
+  // Пустое поле закрывается сразу.
+  await page.getByRole('button', { name: 'Добавить задачу (Q)' }).click();
+  await page.locator('.modal-scrim').click({ position: { x: 10, y: 800 } });
+  await expect(page.locator('.modal')).toHaveCount(0);
+});

@@ -50,6 +50,9 @@ function Shell() {
   const narrow = useMedia('(max-width: 760px)');
   const [selected, setSelected] = useState<string | null>(null);
   const [quickAdd, setQuickAdd] = useState(false);
+  // Закрытие быстрого добавления с вопросом, если в поле уже что-то набрано.
+  const quickClose = useRef<(() => void) | null>(null);
+  const closeQuickAdd = () => (quickClose.current ? quickClose.current() : setQuickAdd(false));
   const [quickOverride, setQuickOverride] = useState<QuickAddDefaults | null>(null);
   const [quickVoice, setQuickVoice] = useState(false);
   const [menu, setMenu] = useState(false);
@@ -207,7 +210,10 @@ function Shell() {
             clearPicked();
             return;
           }
-          setQuickAdd(false);
+          if (quickClose.current) {
+            quickClose.current();
+            return;
+          }
           setSelected(null);
           return;
       }
@@ -309,7 +315,7 @@ function Shell() {
     keep(
       onBackButton(() => {
         const s = backState.current;
-        if (s.quickAdd) setQuickAdd(false);
+        if (s.quickAdd) closeQuickAdd();
         else if (s.palette) setPalette(false);
         else if (s.help) setHelp(false);
         else if (s.selected) setSelected(null);
@@ -457,8 +463,7 @@ function Shell() {
           className="modal-scrim"
           onMouseDown={(e) => {
             if (e.target !== e.currentTarget) return;
-            setQuickAdd(false);
-            setQuickOverride(null);
+            closeQuickAdd();
           }}
         >
           <div className="modal" role="dialog" aria-modal="true" aria-label={tr('Добавить задачу')}>
@@ -468,6 +473,7 @@ function Shell() {
               initialText={sharedText}
               initialEdit={sharedEdit}
               autoVoice={quickVoice}
+              closeRef={quickClose}
               onClose={() => {
                 setQuickAdd(false);
                 setQuickOverride(null);
