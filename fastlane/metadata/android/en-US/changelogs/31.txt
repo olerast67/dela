@@ -1,0 +1,1 @@
+Quick add no longer loses typed text: if you tap outside the window, press Back or Cancel, the app asks first. Android 8 or newer is now required. The app draws under the system bars. Updated dependencies.
