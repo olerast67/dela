@@ -1,0 +1,1 @@
+Projects in the side menu can be reordered: long-press and drag. 24 project colors, a new project gets a free one, and the project screen has a color palette. The side menu can be made wider.

@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.2.4
 
 - Projects in the sidebar can be reordered: drag with the mouse, or long-press and drag on a phone. A project lands before or after the one it is dropped on, at that project's nesting level.
 - 24 project colors instead of 10. A new project gets a color no other project has yet; the project screen has a color palette and "Different colors for all projects", which keeps the first project of each color and repaints the repeats (one undo step). Todoist import maps its colors to the closer new ones. Versions before 1.2.4 show the new colors as gray but keep them.
