@@ -190,6 +190,10 @@ test('проекты переставляются мышью, получают �
   // «Пайка» мышью на верх списка; щелчок после перетаскивания проект не открывает.
   const from = (await rows.nth(2).boundingBox())!;
   const to = (await rows.nth(0).boundingBox())!;
+  // После создания проекта идёт переход на его экран: пока он не кончился, страница под указателем — сам <html>.
+  await expect
+    .poll(() => page.evaluate(([x, y]) => !!document.elementFromPoint(x!, y!)?.closest('.nav-item[data-project]'), [from.x + 40, from.y + from.height / 2]))
+    .toBe(true);
   await page.mouse.move(from.x + 40, from.y + from.height / 2);
   await page.mouse.down();
   await page.mouse.move(from.x + 40, to.y + 3, { steps: 8 });
