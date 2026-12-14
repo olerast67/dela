@@ -54,7 +54,7 @@ describe('импорт из Todoist', () => {
       ['Отчёты', 1],
     ]);
     const work = doc.projects().find((p) => p.project.name === 'Работа')!.project;
-    expect(work).toMatchObject({ color: 'pink', view: 'board', favorite: true });
+    expect(work).toMatchObject({ color: 'rose', view: 'board', favorite: true });
 
     const inbox = doc.projectTasks(doc.inboxId).unsectioned.map((n) => n.task);
     expect(inbox.map((t) => t.title)).toEqual(['Первая', 'Купить хлеб']);

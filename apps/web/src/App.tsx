@@ -5,7 +5,7 @@ import { AuthScreen, RecoveryScreen } from './ui/Auth.tsx';
 import { IconPlus, IconX } from './ui/icons.tsx';
 import { TabBar } from './ui/TabBar.tsx';
 import { QuickAdd } from './ui/QuickAdd.tsx';
-import { Sidebar } from './ui/Sidebar.tsx';
+import { Sidebar, SidebarResizer } from './ui/Sidebar.tsx';
 import { TaskPanel } from './ui/TaskPanel.tsx';
 import { PomodoroChip } from './ui/Pomodoro.tsx';
 import { ToastHost, showToast } from './ui/toast.tsx';
@@ -451,6 +451,7 @@ function Shell() {
         <>
           {narrow && <div className="scrim" onClick={() => setMenu(false)} />}
           <Sidebar route={route} onNavigate={() => setMenu(false)} />
+          <SidebarResizer />
         </>
       )}
       <main className="content">

@@ -173,3 +173,35 @@ test('быстрое добавление не теряет набранный �
   await page.locator('.modal-scrim').click({ position: { x: 10, y: 800 } });
   await expect(page.locator('.modal')).toHaveCount(0);
 });
+
+test('проекты переставляются мышью, получают разные цвета, панель тянется шире', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await startLocal(page);
+  for (const name of ['Фильмы', 'Ютуб', 'Пайка']) {
+    await page.getByRole('button', { name: 'Новый проект' }).click();
+    await page.getByPlaceholder('Название проекта').fill(name);
+    await page.getByPlaceholder('Название проекта').press('Enter');
+  }
+  const rows = page.locator('.nav-item[data-project]');
+  await expect(rows).toHaveText(['Фильмы', 'Ютуб', 'Пайка']);
+  const dots = await rows.locator('.dot-color').evaluateAll((els) => els.map((e) => e.className));
+  expect(new Set(dots).size).toBe(3);
+
+  // «Пайка» мышью на верх списка; щелчок после перетаскивания проект не открывает.
+  const from = (await rows.nth(2).boundingBox())!;
+  const to = (await rows.nth(0).boundingBox())!;
+  await page.mouse.move(from.x + 40, from.y + from.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(from.x + 40, to.y + 3, { steps: 8 });
+  await page.mouse.up();
+  await expect(rows).toHaveText(['Пайка', 'Фильмы', 'Ютуб']);
+
+  const sidebar = page.locator('.sidebar');
+  const before = (await sidebar.boundingBox())!.width;
+  const handle = (await page.locator('.sidebar-resize').boundingBox())!;
+  await page.mouse.move(handle.x + 4, 400);
+  await page.mouse.down();
+  await page.mouse.move(handle.x + 124, 400, { steps: 5 });
+  await page.mouse.up();
+  expect((await sidebar.boundingBox())!.width).toBeGreaterThan(before + 100);
+});

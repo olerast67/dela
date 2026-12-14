@@ -598,6 +598,11 @@ export class Workspace {
     this.batch(() => this.docForProject(id).updateProject(id, patch));
   }
 
+  /** Разные цвета всем личным проектам (Doc.spreadProjectColors). */
+  spreadProjectColors(): number {
+    return this.batch(() => this.personal.spreadProjectColors());
+  }
+
   moveProject(id: string, target: { parentId: string | null; position?: Position }): void {
     if (this.shared.has(id)) return;
     this.batch(() => this.personal.moveProject(id, target));
