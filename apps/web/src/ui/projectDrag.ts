@@ -21,6 +21,9 @@ export function justDragged(): boolean {
 
 export function startProjectPress(e: React.PointerEvent<HTMLElement>, id: string, drop: ProjectDrop): void {
   if (e.button !== 0 || !e.isPrimary) return;
+  // Иначе браузер на первом сдвиге мыши начинает своё перетаскивание текста ссылки и отменяет наше
+  // (pointercancel). Палец так не трогаем: отмена по умолчанию у касания выключила бы прокрутку.
+  if (e.pointerType === 'mouse') e.preventDefault();
   const source = e.currentTarget;
   const x0 = e.clientX;
   const y0 = e.clientY;
@@ -108,7 +111,12 @@ function drag(source: HTMLElement, id: string, x: number, y: number, drop: Proje
     const t = target as typeof target;
     if (ok && moved && t) drop(id, t);
   };
-  const up = () => finish(true);
+  // Место считается и в момент отпускания: быстрый рывок может прийти без промежуточных движений.
+  const up = (e: PointerEvent) => {
+    if (Math.abs(e.clientY - y) > SLOP) moved = true;
+    locate(e.clientX, e.clientY);
+    finish(true);
+  };
   const cancel = () => finish(false);
   const esc = (e: KeyboardEvent) => {
     if (e.key === 'Escape') finish(false);

@@ -152,6 +152,7 @@ export function Sidebar({ route, onNavigate }: { route: Route; onNavigate?: () =
           data-project={p.project.id}
           data-shared={shared ? '1' : undefined}
           draggable={false}
+          onDragStart={(e) => e.preventDefault()}
           onPointerDown={shared ? undefined : (e) => startProjectPress(e, p.project.id, dropProject)}
           onContextMenu={(e) => {
             if (e.nativeEvent instanceof PointerEvent && e.nativeEvent.pointerType !== 'mouse') e.preventDefault();

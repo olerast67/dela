@@ -1509,9 +1509,6 @@ input.inline {
     grid-template-columns: var(--sidebar-w, 240px) minmax(0, 1fr) 400px;
   }
 
-  .sidebar-resize {
-    left: calc(var(--sidebar-w, 240px) - 4px);
-  }
 
   .with-panel .fab {
     right: 424px;
@@ -5877,6 +5874,12 @@ input.rb-date.on {
 .sidebar-resize:focus-visible::after,
 .sidebar-resize.on::after {
   opacity: 1;
+}
+
+@media (max-width: 1200px) and (min-width: 761px) {
+  .sidebar-resize {
+    left: calc(var(--sidebar-w, 240px) - 4px);
+  }
 }
 
 @media (max-width: 760px) {
