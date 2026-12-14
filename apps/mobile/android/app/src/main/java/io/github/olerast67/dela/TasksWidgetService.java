@@ -63,6 +63,20 @@ public class TasksWidgetService extends RemoteViewsService {
         COLORS.put("violet", 0xFF7A5BD1);
         COLORS.put("pink", 0xFFC94F8A);
         COLORS.put("brown", 0xFF8A6343);
+        COLORS.put("coral", 0xFFE0664A);
+        COLORS.put("amber", 0xFFD9921A);
+        COLORS.put("sand", 0xFFA8875A);
+        COLORS.put("olive", 0xFF6F7D2C);
+        COLORS.put("lime", 0xFF7C9E1E);
+        COLORS.put("mint", 0xFF2FA37A);
+        COLORS.put("cyan", 0xFF1A98BA);
+        COLORS.put("sky", 0xFF4D9BE0);
+        COLORS.put("indigo", 0xFF4C55C7);
+        COLORS.put("purple", 0xFF9B4FC9);
+        COLORS.put("plum", 0xFF7D3F6E);
+        COLORS.put("magenta", 0xFFC23DB0);
+        COLORS.put("rose", 0xFFD9577A);
+        COLORS.put("slate", 0xFF5C6F82);
     }
 
     static String day(int offset) {
