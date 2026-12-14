@@ -5,6 +5,7 @@ import { createRoot } from 'react-dom/client';
 import { App } from './App.tsx';
 import { controller } from './controller.ts';
 import { applyTheme } from './ui/Views.tsx';
+import { restoreSidebarWidth } from './ui/Sidebar.tsx';
 import { registerSW } from 'virtual:pwa-register';
 import { showToast } from './ui/toast.tsx';
 import { isNative, localizeTray, onAppLink } from './platform.ts';
@@ -13,6 +14,7 @@ import { tr } from './i18n.ts';
 
 try {
   applyTheme(localStorage.getItem('theme') ?? 'system');
+  restoreSidebarWidth();
 } catch {
   // localStorage недоступен (приватный режим) — тема по системе
 }

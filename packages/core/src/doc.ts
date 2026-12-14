@@ -138,7 +138,20 @@ export interface TaskPatch {
   readonly assignee?: string | null;
 }
 
-const PROJECT_PALETTE = ['blue', 'green', 'orange', 'violet', 'teal', 'red', 'pink', 'yellow', 'brown'] as const;
+/** Порядок, в котором новые проекты получают цвета: соседние цвета заметно отличаются. */
+export const PROJECT_PALETTE = [
+  'blue', 'green', 'orange', 'violet', 'teal', 'red', 'pink', 'yellow', 'brown', 'cyan', 'magenta', 'lime',
+  'indigo', 'coral', 'mint', 'purple', 'amber', 'sky', 'rose', 'olive', 'plum', 'sand', 'slate', 'gray',
+] as const;
+
+/** Первый цвет палитры, которого ещё нет у проектов; если заняты все, то самый редкий. */
+export function freeProjectColor(used: readonly string[]): string {
+  const count = new Map<string, number>();
+  for (const c of used) count.set(c, (count.get(c) ?? 0) + 1);
+  let best: string = PROJECT_PALETTE[0];
+  for (const c of PROJECT_PALETTE) if ((count.get(c) ?? 0) < (count.get(best) ?? 0)) best = c;
+  return best;
+}
 
 /** Таблицы с мягким удалением: отмена создания помечает запись удалённой. */
 const DELETABLE = new Set(['task', 'project', 'section', 'label', 'filter', 'comment', 'template', 'work', 'place', 'calendar', 'postpone']);
@@ -549,8 +562,8 @@ export class Doc {
     const siblings = this.activeProjects().filter((p) => p.parentId === parentId && !p.isInbox);
     this.write([
       ['project', id, 'name', input.name.trim()],
-      // Без явного цвета проекты получают цвета по кругу: в списке их легче различать.
-      ['project', id, 'color', input.color ?? PROJECT_PALETTE[this.activeProjects().filter((p) => !p.isInbox).length % PROJECT_PALETTE.length]!],
+      // Без явного цвета проект получает цвет, которого ещё нет у других: в списке их легче различать.
+      ['project', id, 'color', input.color ?? freeProjectColor(this.activeProjects().filter((p) => !p.isInbox).map((p) => p.color))],
       ['project', id, 'parent', parentId],
       ['project', id, 'view', input.view ?? 'list'],
       ['project', id, 'order', this.orderBetween(siblings, id, input.position)],
@@ -570,6 +583,32 @@ export class Doc {
     if (patch.favorite !== undefined) changes.push(['project', id, 'favorite', patch.favorite]);
     if (patch.archived !== undefined) changes.push(['project', id, 'archived', patch.archived]);
     this.write(changes);
+  }
+
+  /**
+   * Разные цвета всем проектам: первый проект каждого цвета (в порядке списка) свой цвет оставляет,
+   * повторы получают свободные. Одно действие отмены. Возвращает, сколько проектов перекрашено.
+   */
+  spreadProjectColors(): number {
+    const list = [...this.projects(), ...this.projects({ archived: true })].map((n) => n.project);
+    const used: string[] = [];
+    const seen = new Set<string>();
+    const repaint: string[] = [];
+    for (const p of list) {
+      if (seen.has(p.color)) repaint.push(p.id);
+      else {
+        seen.add(p.color);
+        used.push(p.color);
+      }
+    }
+    const changes: Change[] = [];
+    for (const id of repaint) {
+      const c = freeProjectColor(used);
+      used.push(c);
+      changes.push(['project', id, 'color', c]);
+    }
+    if (changes.length) this.write(changes);
+    return changes.length;
   }
 
   moveProject(id: string, target: { parentId: string | null; position?: Position }): void {

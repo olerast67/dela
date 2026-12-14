@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { COLORS, FilterSyntaxError, type Priority, type ProjectTasks, type TaskNode, exportJson, exportMarkdown, fetchTodoist, importTodoist, normalizeText, runFilter, type DeviceInfo, type TaskView, type TodoistData } from '#core';
+import { FilterSyntaxError, type Priority, type ProjectTasks, type TaskNode, exportJson, exportMarkdown, fetchTodoist, importTodoist, normalizeText, runFilter, type DeviceInfo, type TaskView, type TodoistData } from '#core';
 import { controller, type MorningDigest } from '../controller.ts';
 import { TZ, dayHeading, durationLabel, plural, todayDate } from '../format.ts';
 import { href, navigate, setStartHash, startHash, useAppState, useDoc, useGame, useInputSettings } from '../hooks.ts';
@@ -8,6 +8,7 @@ import { ReviewCard } from './Review.tsx';
 import { GardenMini } from './Garden.tsx';
 import { DropContext, dropZone, type DropOnTask } from './dnd.ts';
 import { QuickAdd, type QuickAddDefaults } from './QuickAdd.tsx';
+import { ProjectColorPicker } from './ColorPicker.tsx';
 import { EmptyArt, type EmptyKind } from './EmptyArt.tsx';
 import { CalendarSettings, TodayEvents } from './Events.tsx';
 import { LockSettings } from './Lock.tsx';
@@ -529,13 +530,7 @@ export function ProjectView({ id, onOpen, selectedId }: ViewProps & { id: string
         </div>
         {!isInbox && (
           <div className="head-actions">
-            <select value={project.color} onChange={(e) => doc.updateProject(id, { color: e.target.value })} aria-label={tr('Цвет проекта')}>
-              {COLORS.map((c) => (
-                <option key={c} value={c}>
-                  {c}
-                </option>
-              ))}
-            </select>
+            <ProjectColorPicker doc={doc} projectId={id} color={project.color} />
             {!controller.getState().local && <button onClick={() => setSharing(true)}>{doc.isShared(id) ? tr('Участники') : tr('Поделиться')}</button>}
             <button onClick={() => setRenaming(true)}>{tr('Переименовать')}</button>
             <button onClick={() => setEditingDesc('project')}>{tr('Описание')}</button>

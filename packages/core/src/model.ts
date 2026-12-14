@@ -129,7 +129,14 @@ export interface Completion {
   readonly completedAt: number;
 }
 
-export const COLORS = ['gray', 'red', 'orange', 'yellow', 'green', 'teal', 'blue', 'violet', 'pink', 'brown'] as const;
+/**
+ * Цвета проектов, меток и фильтров по кругу оттенков. Первые десять были в версиях до 1.2.4: старое
+ * приложение показывает новые цвета серыми, но не перезаписывает их.
+ */
+export const COLORS = [
+  'red', 'coral', 'orange', 'amber', 'yellow', 'sand', 'brown', 'olive', 'lime', 'green', 'mint', 'teal',
+  'cyan', 'sky', 'blue', 'indigo', 'violet', 'purple', 'plum', 'magenta', 'pink', 'rose', 'slate', 'gray',
+] as const;
 export type Color = (typeof COLORS)[number];
 
 export const LABEL_PREFIX = 'label:';

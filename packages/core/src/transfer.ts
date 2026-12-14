@@ -72,26 +72,26 @@ export interface ImportSummary {
 }
 
 const COLOR_MAP: Record<string, Color> = {
-  berry_red: 'pink',
+  berry_red: 'rose',
   red: 'red',
   orange: 'orange',
   yellow: 'yellow',
-  olive_green: 'green',
-  lime_green: 'green',
+  olive_green: 'olive',
+  lime_green: 'lime',
   green: 'green',
-  mint_green: 'teal',
+  mint_green: 'mint',
   teal: 'teal',
-  sky_blue: 'blue',
-  light_blue: 'blue',
+  sky_blue: 'sky',
+  light_blue: 'cyan',
   blue: 'blue',
-  grape: 'violet',
+  grape: 'plum',
   violet: 'violet',
-  lavender: 'violet',
-  magenta: 'pink',
-  salmon: 'pink',
-  charcoal: 'gray',
+  lavender: 'purple',
+  magenta: 'magenta',
+  salmon: 'coral',
+  charcoal: 'slate',
   grey: 'gray',
-  taupe: 'brown',
+  taupe: 'sand',
 };
 
 function color(c: string | undefined): Color {

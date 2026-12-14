@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.4
+
+- Projects in the sidebar can be reordered: drag with the mouse, or long-press and drag on a phone. A project lands before or after the one it is dropped on, at that project's nesting level.
+- 24 project colors instead of 10. A new project gets a color no other project has yet; the project screen has a color palette and "Different colors for all projects", which keeps the first project of each color and repaints the repeats (one undo step). Todoist import maps its colors to the closer new ones. Versions before 1.2.4 show the new colors as gray but keep them.
+- The sidebar can be made wider or narrower by dragging its right edge (arrow keys on the focused edge, double-click resets); the width is kept on this device. The sidebar no longer shows a scrollbar.
+
 ## 1.2.3
 
 - Quick add no longer loses typed text: tapping outside the window, Back, Esc or Cancel with text in the field asks whether to discard it. The Windows quick-add bar hides on focus loss as before, but restores the unsent text the next time it opens.

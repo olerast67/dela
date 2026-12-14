@@ -31,6 +31,20 @@
   --c-violet: #7a5bd1;
   --c-pink: #c94f8a;
   --c-brown: #8a6343;
+  --c-coral: #e0664a;
+  --c-amber: #d9921a;
+  --c-sand: #a8875a;
+  --c-olive: #6f7d2c;
+  --c-lime: #7c9e1e;
+  --c-mint: #2fa37a;
+  --c-cyan: #1a98ba;
+  --c-sky: #4d9be0;
+  --c-indigo: #4c55c7;
+  --c-purple: #9b4fc9;
+  --c-plum: #7d3f6e;
+  --c-magenta: #c23db0;
+  --c-rose: #d9577a;
+  --c-slate: #5c6f82;
   color-scheme: light;
 }
 
@@ -339,12 +353,12 @@ label.checkline input[type='checkbox'] {
 
 .shell {
   display: grid;
-  grid-template-columns: 280px minmax(0, 1fr);
+  grid-template-columns: var(--sidebar-w, 280px) minmax(0, 1fr);
   height: 100%;
 }
 
 .shell.with-panel {
-  grid-template-columns: 280px minmax(0, 1fr) 420px;
+  grid-template-columns: var(--sidebar-w, 280px) minmax(0, 1fr) 420px;
 }
 
 .content {
@@ -443,9 +457,15 @@ section.day h2 {
   border-right: 1px solid var(--border);
   padding: 16px 10px;
   overflow-y: auto;
+  /* Полоса прокрутки занимала место у названий проектов: прокрутка колесом и пальцем остаётся. */
+  scrollbar-width: none;
   display: flex;
   flex-direction: column;
   gap: 1px;
+}
+
+.sidebar::-webkit-scrollbar {
+  display: none;
 }
 
 .brand {
@@ -579,17 +599,31 @@ section.day h2 {
 }
 
 /* цвета проектов и меток */
-.c-gray { --c: var(--c-gray); }
 .c-red { --c: var(--c-red); }
+.c-coral { --c: var(--c-coral); }
 .c-orange { --c: var(--c-orange); }
+.c-amber { --c: var(--c-amber); }
 .c-yellow { --c: var(--c-yellow); }
-.c-green { --c: var(--c-green); }
-.c-teal { --c: var(--c-teal); }
-.c-blue { --c: var(--c-blue); }
-.c-violet { --c: var(--c-violet); }
-.c-pink { --c: var(--c-pink); }
+.c-sand { --c: var(--c-sand); }
 .c-brown { --c: var(--c-brown); }
-svg.c-gray, svg.c-red, svg.c-orange, svg.c-yellow, svg.c-green, svg.c-teal, svg.c-blue, svg.c-violet, svg.c-pink, svg.c-brown {
+.c-olive { --c: var(--c-olive); }
+.c-lime { --c: var(--c-lime); }
+.c-green { --c: var(--c-green); }
+.c-mint { --c: var(--c-mint); }
+.c-teal { --c: var(--c-teal); }
+.c-cyan { --c: var(--c-cyan); }
+.c-sky { --c: var(--c-sky); }
+.c-blue { --c: var(--c-blue); }
+.c-indigo { --c: var(--c-indigo); }
+.c-violet { --c: var(--c-violet); }
+.c-purple { --c: var(--c-purple); }
+.c-plum { --c: var(--c-plum); }
+.c-magenta { --c: var(--c-magenta); }
+.c-pink { --c: var(--c-pink); }
+.c-rose { --c: var(--c-rose); }
+.c-slate { --c: var(--c-slate); }
+.c-gray { --c: var(--c-gray); }
+svg.c-red, svg.c-coral, svg.c-orange, svg.c-amber, svg.c-yellow, svg.c-sand, svg.c-brown, svg.c-olive, svg.c-lime, svg.c-green, svg.c-mint, svg.c-teal, svg.c-cyan, svg.c-sky, svg.c-blue, svg.c-indigo, svg.c-violet, svg.c-purple, svg.c-plum, svg.c-magenta, svg.c-pink, svg.c-rose, svg.c-slate, svg.c-gray {
   color: var(--c) !important;
 }
 
@@ -1354,7 +1388,7 @@ input.inline {
   .sidebar {
     position: fixed;
     inset: 0 auto 0 0;
-    width: min(300px, 85vw);
+    width: min(var(--sidebar-w, 300px), 92vw);
     z-index: 15;
     box-shadow: var(--shadow);
   }
@@ -1468,12 +1502,13 @@ input.inline {
 
 @media (max-width: 1200px) and (min-width: 761px) {
   .shell {
-    grid-template-columns: 240px minmax(0, 1fr);
+    grid-template-columns: var(--sidebar-w, 240px) minmax(0, 1fr);
   }
 
   .shell.with-panel {
-    grid-template-columns: 240px minmax(0, 1fr) 400px;
+    grid-template-columns: var(--sidebar-w, 240px) minmax(0, 1fr) 400px;
   }
+
 
   .with-panel .fab {
     right: 424px;
@@ -5776,4 +5811,103 @@ input.rb-date.on {
     flex: 1;
     padding: 11px 0;
   }
+}
+
+/* ---------- цвет проекта ---------- */
+
+.color-pick > summary .dot-color {
+  margin: 0;
+}
+
+.color-pick-panel {
+  width: 268px;
+}
+
+.color-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+}
+
+.color-grid .swatch {
+  aspect-ratio: 1;
+  min-height: 32px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  background: var(--c) content-box;
+  padding: 3px;
+  cursor: pointer;
+}
+
+.color-grid .swatch:hover {
+  border-color: color-mix(in srgb, var(--c) 45%, transparent);
+}
+
+.color-grid .swatch.on {
+  border-color: var(--c);
+}
+
+/* ---------- ширина боковой панели и перестановка проектов ---------- */
+
+.sidebar-resize {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--sidebar-w, 280px) - 4px);
+  width: 8px;
+  z-index: 16;
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.sidebar-resize::after {
+  content: '';
+  position: absolute;
+  inset: 0 3px;
+  background: var(--accent);
+  opacity: 0;
+  transition: opacity 0.15s var(--ease);
+}
+
+.sidebar-resize:hover::after,
+.sidebar-resize:focus-visible::after,
+.sidebar-resize.on::after {
+  opacity: 1;
+}
+
+@media (max-width: 1200px) and (min-width: 761px) {
+  .sidebar-resize {
+    left: calc(var(--sidebar-w, 240px) - 4px);
+  }
+}
+
+@media (max-width: 760px) {
+  .sidebar-resize {
+    left: calc(min(var(--sidebar-w, 300px), 92vw) - 6px);
+    width: 14px;
+  }
+}
+
+.nav-item[data-project] {
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+
+.nav-item.drop-before {
+  box-shadow: inset 0 2px 0 var(--accent);
+}
+
+.nav-item.drop-after {
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+.nav-ghost {
+  background: var(--surface);
+  border-radius: var(--radius);
+}
+
+body.dragging-project,
+body.dragging-project * {
+  cursor: grabbing !important;
 }

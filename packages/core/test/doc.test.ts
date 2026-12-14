@@ -97,6 +97,41 @@ describe('Doc: базовые действия', () => {
     expect(() => doc.moveProject(p, { parentId: q })).toThrow();
   });
 
+  it('новые проекты получают свободные цвета, повторы раздаются одним действием', () => {
+    const { doc, tick } = device('00000000000000aa');
+    const ids: string[] = [];
+    for (let i = 0; i < 24; i++) {
+      ids.push(doc.createProject({ name: `P${i}` }));
+      tick();
+    }
+    const colors = ids.map((id) => doc.project(id)!.color);
+    expect(new Set(colors).size).toBe(24);
+    // Все 24 заняты: следующий берёт самый редкий, то есть первый по порядку.
+    const extra = doc.createProject({ name: 'Ещё' });
+    expect(doc.project(extra)!.color).toBe('blue');
+
+    const a = doc.createProject({ name: 'A', color: 'red' });
+    const b = doc.createProject({ name: 'B', color: 'red' });
+    doc.updateProject(extra, { color: 'red' });
+    const before = doc.project(a)!.color;
+    const n = doc.spreadProjectColors();
+    // Первый проект каждого цвета цвет оставляет; на 27 проектов цветов 24, поэтому разные не у всех.
+    expect(n).toBeGreaterThan(0);
+    expect(doc.project(ids[5]!)!.color).toBe('red');
+    expect(before).toBe('red');
+    doc.undo();
+    expect([doc.project(a)!.color, doc.project(b)!.color, doc.project(extra)!.color]).toEqual(['red', 'red', 'red']);
+  });
+
+  it('разные цвета: меньше 24 проектов получают разные цвета', () => {
+    const { doc } = device('00000000000000aa');
+    const ids = ['Фильмы', 'Срочно', 'Ютуб', 'Вьетнам'].map((name) => doc.createProject({ name, color: 'gray' }));
+    expect(doc.spreadProjectColors()).toBe(3);
+    expect(new Set(ids.map((id) => doc.project(id)!.color)).size).toBe(4);
+    expect(doc.project(ids[0]!)!.color).toBe('gray');
+    expect(doc.spreadProjectColors()).toBe(0);
+  });
+
   it('метки', () => {
     const { doc } = device('00000000000000aa');
     const call = doc.createLabel('звонок');
