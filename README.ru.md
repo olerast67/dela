@@ -4,7 +4,7 @@
 
 <h1 align="center">Dela</h1>
 
-<p align="center"><a href="README.md">English</a> · <b>Русский</b> · <a href="https://olerast67.github.io/dela/ru.html">Сайт</a> · <a href="https://olerast67.github.io/dela/demo/">Демо без сервера</a></p>
+<p align="center"><a href="README.md">English</a>, <b>Русский</b>, <a href="https://olerast67.github.io/dela/ru.html">Сайт</a>, <a href="https://olerast67.github.io/dela/demo/">Демо без сервера</a></p>
 
 <p align="center">
   <a href="https://github.com/olerast67/dela/releases/latest"><img alt="Последний выпуск" src="https://img.shields.io/github/v/release/olerast67/dela?style=flat-square&color=2E7D5B&label=release"></a>
