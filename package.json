@@ -60,14 +60,14 @@
   "dependencies": {
     "@aparajita/capacitor-biometric-auth": "10.0.0",
     "@capacitor/haptics": "9.0.0",
-    "@fontsource-variable/manrope": "5.3.0",
-    "@hono/node-server": "2.1.11",
-    "@simplewebauthn/server": "14.1.0",
+    "@fontsource-variable/manrope": "5.3.2",
+    "@hono/node-server": "2.1.13",
+    "@simplewebauthn/server": "14.2.1",
     "@tauri-apps/plugin-process": "^2.4.0",
     "@tauri-apps/plugin-updater": "^2.14.1",
-    "hono": "^4.13.23",
+    "hono": "^5.0.3",
     "libsodium-wrappers-sumo": "^0.8.4",
-    "ws": "8.23.1"
+    "ws": "8.23.4"
   },
   "overrides": {
     "uuid": "^11.1.1",
