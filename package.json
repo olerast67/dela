@@ -65,7 +65,7 @@
     "@simplewebauthn/server": "14.1.0",
     "@tauri-apps/plugin-process": "^2.4.0",
     "@tauri-apps/plugin-updater": "^2.14.1",
-    "hono": "^4.13.23",
+    "hono": "^4.13.28",
     "libsodium-wrappers-sumo": "^0.8.4",
     "ws": "8.23.1"
   },
